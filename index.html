@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- Setup view -->
+    <section id="setup-view" class="view">
+      <header class="header">
+        <h1 class="title">Quiz Generator</h1>
+        <p class="subtitle">List what you'd like to study and we'll build a short quiz.</p>
+      </header>
+
+      <form id="setup-form" class="stack" novalidate>
+        <div class="field">
+          <label for="topics">Topics</label>
+          <textarea id="topics" rows="4" placeholder="e.g. photosynthesis, World War I, binary search"></textarea>
+        </div>
+
+        <div class="field field-narrow">
+          <label for="count">Number of questions</label>
+          <input id="count" type="number" min="1" max="50" value="5" inputmode="numeric">
+        </div>
+
+        <div class="actions">
+          <button id="generate-btn" type="submit" class="btn btn-primary" disabled>Generate quiz</button>
+        </div>
+        <p id="setup-error" class="error" hidden></p>
+      </form>
+    </section>
+
+    <!-- Loading view -->
+    <section id="loading-view" class="view loading" hidden aria-live="polite">
+      <div class="dots" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <p class="loading-title">Writing your quiz…</p>
+      <p class="loading-sub">This can take a minute</p>
+    </section>
+
+    <!-- Quiz view -->
+    <section id="quiz-view" class="view" hidden>
+      <p id="progress" class="progress"></p>
+      <p id="concept" class="concept"></p>
+      <h2 id="question" class="question"></h2>
+
+      <!-- One answer box per part; built by app.js -->
+      <div id="parts" class="parts"></div>
+
+      <div class="row">
+        <button id="hint-btn" type="button" class="btn btn-quiet">Show hint</button>
+        <button id="reveal-btn" type="button" class="btn btn-outline" disabled>Reveal answer</button>
+      </div>
+
+      <div id="hint-panel" class="panel panel-hint" hidden>
+        <span class="panel-label">Hint</span>
+        <p id="hint-text"></p>
+      </div>
+
+      <div id="explain-block" class="explain-block" hidden>
+        <button id="explain-btn" type="button" class="btn btn-quiet btn-inline">Show explanation</button>
+        <div id="explanation-panel" class="panel panel-explanation" hidden>
+          <span class="panel-label">Explanation</span>
+          <p id="explanation-text"></p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button id="prev-btn" type="button" class="btn btn-quiet">&larr; Previous</button>
+        <button id="next-btn" type="button" class="btn btn-primary" disabled>Next &rarr;</button>
+      </nav>
+    </section>
+
+    <!-- Done view -->
+    <section id="done-view" class="view" hidden>
+      <header class="header">
+        <h1 class="title">Quiz complete</h1>
+        <p class="subtitle">Nicely done. Review your answers or start something new.</p>
+      </header>
+      <div class="row">
+        <button id="review-btn" type="button" class="btn btn-outline">Review</button>
+        <button id="new-btn" type="button" class="btn btn-primary">New quiz</button>
+      </div>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
